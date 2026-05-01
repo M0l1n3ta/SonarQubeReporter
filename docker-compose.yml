@@ -1,0 +1,80 @@
+services:
+
+  # sonarQubeReporter:
+  #   hostname:  sonarQubeReporter
+  #   container_name:  sonarQubeReporter
+  #   build:
+  #     context: .
+  #     dockerfile: src/ConfigurationManagement.API/Dockerfile
+  #     args:
+  #       BUILD_CONFIGURATION: Release
+  #   image: sonarQubeReporter
+  #   ports:
+  #     - 5000:8080
+  #   networks:
+  #     - mariadb_network
+  #   tty: true
+  #   environment:
+  #     - term=xterm-256color
+  #     - ASPNETCORE_ENVIRONMENT=Docker
+  #   volumes:
+  #     - /opt/factra/data/factra:/var/factra/data
+  #   depends_on:
+  #     mariadb:
+  #       condition: service_started
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         cpus: "4"
+  #         memory: 8g
+  #   logging:
+  #     driver: "local"
+  #     options:
+  #       max-size: "40m"
+  #       max-file: "5"
+
+
+ postgres:
+    container_name: postgres
+    restart: always
+    image: srvl-ops01:32500/postgres:17.4-1
+    ports:
+      - 5432:5432
+    tty: true
+    env_file:
+      - .env
+    environment:
+      TERM: xterm-256color
+      POSTGRES_USER: reporter-db-user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: SonarQubeReporter
+    networks:
+      - sonarQubeReporter
+    volumes:
+      - ./docker/config/postgresql:/docker-entrypoint-initdb.d/
+      - postgres_data:/var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reporter-db-user -d SonarQubeReporter"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 4G
+    logging:
+      driver: "local"
+      options:
+        max-size: "2m"
+        max-file: "5"
+
+
+networks:
+    sonarQubeReporter:
+      driver: bridge
+      enable_ipv6: false
+
+volumes:
+    postgres_data:
+        driver: local

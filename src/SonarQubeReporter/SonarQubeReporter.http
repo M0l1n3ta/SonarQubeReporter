@@ -1,0 +1,22 @@
+@SonarQubeReporter_HostAddress = http://localhost:5104
+
+GET {{SonarQubeReporter_HostAddress}}/swagger/index.html
+Accept: application/json
+
+### Get Projects
+GET {{SonarQubeReporter_HostAddress}}/api/projects
+Accept: application/json
+
+
+### Create a new project
+POST {{SonarQubeReporter_HostAddress}}/api/projects
+Content-Type: application/json
+
+{
+    "key": "factra-assets-collector",
+    "name": "factra-assets-collector",
+    "qualifier": "TRK",
+    "visibility": "private",
+    "lastAnalysisDate": "2026-04-20T14:08:39Z",
+    "revision": "36a0490b9487397c8f01e8431e23085381228993"
+}

@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": ".NET Core Launch (web)",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/SonarQubeReporter/bin/Debug/net10.0/SonarQubeReporter.dll",
+      "cwd": "${workspaceFolder}/src/SonarQubeReporter",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Docker",
+        "DB_PASSWORD": "factra1234"
+      }
+    }
+  ]
+}
